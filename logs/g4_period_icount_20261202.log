@@ -1,0 +1,50 @@
+==== G4 period under commits on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 ticks=3000 period_us=2000 ====
+[calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 770075)
+[calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[calibswitchd] self-check: register another path -> Operation not permitted
+[calibswitchd] self-check: setuid(0) -> Operation not permitted
+---- calibswitch idle: no writer
+[ctrlloop] mode=calibswitch ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[ctrlloop] RESULT mode=calibswitch ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=1 gen_went_backwards=0 last_gen=1
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=1108 p50=2000 p99=2032 p99.9=2197 max=2911 late(>1.5x)=0 (QEMU emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+---- calibswitch busy: writer 200 updates every 20 ms
+[ctrlloop] mode=calibswitch ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] calibswitch: 200 updates attempted, refused=0, last gen 201
+[ctrlloop] RESULT mode=calibswitch ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=199 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=801 p50=2000 p99=2396 p99.9=3095 max=3640 late(>1.5x)=6 (QEMU emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+---- notify idle: no writer
+[ctrlloop] mode=notify ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[ctrlloop] RESULT mode=notify ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=1 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=166 p50=2000 p99=2987 p99.9=2999 max=2999 late(>1.5x)=0 (QEMU emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[ctrlloop] RESULT notify_pulses=0 already_newer_at_arm=0
+---- notify busy: writer 200 updates every 20 ms
+[ctrlloop] mode=notify ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] calibswitch: 200 updates attempted, refused=0, last gen 401
+[ctrlloop] RESULT mode=notify ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=401
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=9 p50=2000 p99=3228 p99.9=3650 max=4614 late(>1.5x)=100 (QEMU emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[ctrlloop] RESULT notify_pulses=199 already_newer_at_arm=0
+[init] baseline gen=1
+---- baseline idle: no writer
+[ctrlloop] mode=baseline ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[ctrlloop] RESULT mode=baseline ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=1 gen_went_backwards=0 last_gen=1
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=445 p50=2000 p99=2097 p99.9=3237 max=4237 late(>1.5x)=8 (QEMU emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+---- baseline busy: writer 200 updates every 20 ms
+[ctrlloop] mode=baseline ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[ctrlloop] tick 947: MIXED pair yaw from gen 93 (-1955 mdeg) + toff from gen 92 (3086 us) -> heading off by 0.158 deg (14 mm at 5 m)
+[ctrlloop] tick 2083: MIXED pair yaw from gen 201 (1416 mdeg) + toff from gen 200 (9600 us) -> heading off by 0.359 deg (31 mm at 5 m)
+[writer] baseline: 200 updates attempted, refused=0, last gen 201
+[ctrlloop] RESULT mode=baseline ticks=3000 mixed_ticks=3 (0.10%) mixed_runs=2 first_mixed_tick=947 last_mixed_tick=2083 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.225 p50=0.158 p99=0.158 max=0.359; lateral_miss_at_5m_max_mm=31 (synthetic input)
+[ctrlloop] RESULT timer period_us min=1672 p50=2000 p99=2035 p99.9=2107 max=2321 late(>1.5x)=0 (QEMU emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+==== end period ====

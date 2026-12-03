@@ -1,0 +1,95 @@
+==== CalibSwitch demo on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 ====
+
+---- 0. start the resource manager as root; it registers /dev/calibswitch, then drops to qnxuser
+[calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 1294364)
+[calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[calibswitchd] self-check: register another path -> Operation not permitted
+[calibswitchd] self-check: setuid(0) -> Operation not permitted
+nrw-rw-rw-  1 root root 96 2026-12-02 02:30 /dev/calibswitch
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+daemon   uid=1000 (privileges dropped)
+counters opens=2 commits=0 discarded_stages=0 stale_refused=0 out_of_range_refused=0 notify_rounds=0
+limits   yaw_mdeg [-10000, 10000]  toff_us [-100000, 100000]
+
+---- 1. a watcher waits for new generations (ionotify pulse, no polling)
+
+---- 2. diff, then commit a new calibration profile
+# Camera-IMU calibration for cam0 after re-mounting the bracket (synthetic example).
+# Both values come out of the same calibration run and only make sense together.
+yaw_mdeg = -1240     # yaw extrinsic, milli-degrees
+toff_us  = 5600      # time offset, microseconds
+note     = synthetic demo values, not from a real vehicle
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+profile  examples/cam0_imu_run1.prof: yaw_mdeg=-1240 toff_us=5600 base_gen=(current)
+change   yaw_mdeg -1143 -> -1240 (-0.097 deg)  toff_us -8946 -> 5600 (+14.546 ms)
+verdict  OK: commit would publish gen=2
+exit=0
+commit   ok: examples/cam0_imu_run1.prof -> gen=2 yaw_mdeg=-1240 toff_us=5600 (based on gen=1)
+exit=0
+
+---- 3. RANGE CHECK: a profile with a unit typo (15 deg) is refused; current generation unchanged
+current  gen=2 yaw_mdeg=-1240 (-1.240 deg) toff_us=5600 (+5.600 ms)
+profile  examples/cam0_imu_bad_yaw.prof: yaw_mdeg=15000 toff_us=5600 base_gen=(current)
+change   yaw_mdeg -1240 -> 15000 (+16.240 deg)  toff_us 5600 -> 5600 (+0.000 ms)
+verdict  REFUSE: outside limits yaw_mdeg [-10000, 10000] toff_us [-100000, 100000] (commit would get ERANGE)
+exit=3
+stage    refused: ERANGE (yaw_mdeg=15000 toff_us=5600 outside limits); current stays gen=2
+exit=3
+current  gen=2 yaw_mdeg=-1240 (-1.240 deg) toff_us=5600 (+5.600 ms)
+
+---- 4. STALE REFUSAL: two calibration runs were both computed against gen=2
+commit   ok: /tmp/calibdemo/runA.prof -> gen=3 yaw_mdeg=-1100 toff_us=5200 (based on gen=2)
+exit=0
+current  gen=3 yaw_mdeg=-1100 (-1.100 deg) toff_us=5200 (+5.200 ms)
+profile  /tmp/calibdemo/runB.prof: yaw_mdeg=-1450 toff_us=6100 base_gen=2
+change   yaw_mdeg -1100 -> -1450 (-0.350 deg)  toff_us 5200 -> 6100 (+0.900 ms)
+verdict  REFUSE: profile was computed against gen=2 but current is gen=3 (commit would get EAGAIN)
+exit=4
+commit   refused: EAGAIN, /tmp/calibdemo/runB.prof was based on gen=2 but current is gen=3; nothing changed
+exit=4
+current  gen=3 yaw_mdeg=-1100 (-1.100 deg) toff_us=5200 (+5.200 ms)
+  same two runs with temp file + rename (no base check possible):
+  writer A rename exit=0
+  writer B rename exit=0
+  file now: yaw_mdeg=-1450 toff_us=6100   <- run A was overwritten and nobody was told
+
+---- 5. WRITER KILLED BEFORE COMMIT: stage is dropped by the daemon, readers keep the old generation
+stage    ok: /tmp/calibdemo/runC.prof staged on gen=3 (pid 1490974); holding 30 s, then exiting WITHOUT commit
+  writer pid 1490974 killed with SIGKILL
+current  gen=3 yaw_mdeg=-1100 (-1.100 deg) toff_us=5200 (+5.200 ms)
+[calibswitchd] close: discarded uncommitted stage (base_gen=3 yaw=-900 toff=4000); current stays gen=3
+  same kill with temp file + rename:
+  file now: yaw_mdeg=-1450 toff_us=6100   (still consistent)
+  left behind: calib.txt.C   <- temp file needs cleanup by someone
+
+---- 6. one more good commit, then what the watcher saw
+commit   ok: /tmp/calibdemo/runD.prof -> gen=4 yaw_mdeg=-1180 toff_us=5450 (based on gen=3)
+exit=0
+watch    t=      1.7 ms gen=1 yaw_mdeg=-1143 toff_us=-8946 (initial)
+watch    t=   1222.8 ms gen=2 yaw_mdeg=-1240 toff_us=5600 
+watch    t=   1737.5 ms gen=3 yaw_mdeg=-1100 toff_us=5200 
+watch    t=   7782.0 ms gen=4 yaw_mdeg=-1180 toff_us=5450 
+
+---- 7. NO ROOT: the daemon process after the privilege drop
+     pid name               uid=       uid
+ 1294364 calibswitchd       uid=      1000
+current  gen=4 yaw_mdeg=-1180 (-1.180 deg) toff_us=5450 (+5.450 ms)
+daemon   uid=1000 (privileges dropped)
+counters opens=22 commits=3 discarded_stages=1 stale_refused=1 out_of_range_refused=1 notify_rounds=3
+limits   yaw_mdeg [-10000, 10000]  toff_us [-100000, 100000]
+
+---- 8. daemon log
+[calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 1294364)
+[calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[calibswitchd] self-check: register another path -> Operation not permitted
+[calibswitchd] self-check: setuid(0) -> Operation not permitted
+[calibswitchd] commit: now gen=2 yaw_mdeg=-1240 toff_us=5600
+[calibswitchd] commit: notifying armed clients (gen=2)
+[calibswitchd] stage refused (ERANGE): yaw_mdeg=15000 toff_us=5600 outside [-10000,10000] / [-100000,100000]; current stays gen=2
+[calibswitchd] commit: now gen=3 yaw_mdeg=-1100 toff_us=5200
+[calibswitchd] commit: notifying armed clients (gen=3)
+[calibswitchd] commit refused: staged on gen=2 but current is gen=3
+[calibswitchd] close: discarded uncommitted stage (base_gen=3 yaw=-900 toff=4000); current stays gen=3
+[calibswitchd] commit: now gen=4 yaw_mdeg=-1180 toff_us=5450
+[calibswitchd] commit: notifying armed clients (gen=4)
+==== end demo ====

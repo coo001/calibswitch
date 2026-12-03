@@ -1,0 +1,9 @@
+mkdir -p build/gcc_ntox86_64
+qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Iinclude -o build/gcc_ntox86_64/calibswitchd src/calibswitchd/calibswitchd.c
+qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Iinclude -o build/gcc_ntox86_64/calibctl src/calibctl/calibctl.c
+qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Iinclude -o build/gcc_ntox86_64/ctrlloop src/ctrlloop/ctrlloop.c -lm
+qcc -Vgcc_ntox86_64 -Wall -Wextra -O2 -Iinclude -o build/gcc_ntox86_64/calibtest tests/calibtest.c
+1492300302 18744 build/gcc_ntox86_64/calibctl
+3190454757 19672 build/gcc_ntox86_64/calibswitchd
+2375119662 31760 build/gcc_ntox86_64/calibtest
+3353748555 23280 build/gcc_ntox86_64/ctrlloop

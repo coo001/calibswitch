@@ -1,0 +1,28 @@
+guest_killbench.sh: line 7: date: command not found
+==== killbench on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 trials=20 reads_per_trial=100 seed=1 start= ====
+[killbench] baseline trial 1/20 kill_before_read=45 mixed_so_far=2 stale_so_far=0 recovered_so_far=1
+[killbench] baseline trial 2/20 kill_before_read=57 mixed_so_far=2 stale_so_far=0 recovered_so_far=2
+[killbench] baseline trial 3/20 kill_before_read=47 mixed_so_far=57 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=baseline seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=202 (after_kill=188) trials_with_mixed=9 stale_reads=0 read_fail=0 kills_mid_update=11 recovered_after_restart=20 wedged(restart_writer_blocked)=0 writer_updates=591 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=1.3 (guest clock, QEMU TCG)
+[killbench] tmprename trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] tmprename trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] tmprename trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=tmprename seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=0 kills_mid_update=15 recovered_after_restart=20 wedged(restart_writer_blocked)=0 writer_updates=126 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=1.8 (guest clock, QEMU TCG)
+[killbench] shmmutex trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] shmmutex trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] shmmutex trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] RESULT mode=shmmutex seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=1723 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=277 kills_mid_update=4 recovered_after_restart=13 wedged(restart_writer_blocked)=0 writer_updates=296 owner_dead=0 seqlock_giveup=0 lock_errors=277 last_lock_error=Invalid argument elapsed_s=0.3 (guest clock, QEMU TCG)
+[killbench] shmrobust trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] shmrobust trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] shmrobust trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=shmrobust seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=12 (after_kill=12) trials_with_mixed=1 stale_reads=0 read_fail=0 kills_mid_update=1 recovered_after_restart=20 wedged(restart_writer_blocked)=0 writer_updates=347 owner_dead=7 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=0.3 (guest clock, QEMU TCG)
+[killbench] seqlock trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] seqlock trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] seqlock trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=seqlock seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=0 kills_mid_update=0 recovered_after_restart=20 wedged(restart_writer_blocked)=0 writer_updates=0 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=0.2 (guest clock, QEMU TCG)
+[killbench] calibswitch trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] calibswitch trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] calibswitch trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=calibswitch seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=0 kills_mid_update=15 recovered_after_restart=20 wedged(restart_writer_blocked)=0 writer_updates=629 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=1.9 (guest clock, QEMU TCG)
+guest_killbench.sh: line 9: date: command not found
+==== end killbench  ====

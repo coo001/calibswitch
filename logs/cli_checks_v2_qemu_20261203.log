@@ -1,0 +1,40 @@
+PASS exit=1 want=1 :: ./calibctl
+      usage: calibctl status | get | diff <profile> | commit <profile> |
+                      stage <profile> [hold_sec] | watch [count]
+PASS exit=1 want=1 :: ./calibctl frobnicate
+      usage: calibctl status | get | diff <profile> | commit <profile> |
+                      stage <profile> [hold_sec] | watch [count]
+PASS exit=5 want=5 :: ./calibctl diff /tmp/calibchk.l9kl18/nonexistent.prof
+      calibctl: /tmp/calibchk.l9kl18/nonexistent.prof: No such file or directory
+PASS exit=5 want=5 :: ./calibctl commit /tmp/calibchk.l9kl18/missing_toff.prof
+      calibctl: /tmp/calibchk.l9kl18/missing_toff.prof: needs both yaw_mdeg and toff_us
+PASS exit=5 want=5 :: ./calibctl commit /tmp/calibchk.l9kl18/not_int.prof
+      calibctl: /tmp/calibchk.l9kl18/not_int.prof:1: bad or unknown entry 'yaw_mdeg = 1x0'
+PASS exit=5 want=5 :: ./calibctl commit /tmp/calibchk.l9kl18/unknown_key.prof
+      calibctl: /tmp/calibchk.l9kl18/unknown_key.prof:1: bad or unknown entry 'yaw = 100'
+PASS exit=3 want=3 :: ./calibctl commit /tmp/calibchk.l9kl18/toff_high.prof
+      stage    refused: ERANGE (yaw_mdeg=0 toff_us=100001 outside limits); observed gen=1
+PASS exit=0 want=0 :: ./calibctl commit /tmp/calibchk.l9kl18/edge_ok.prof
+      commit   ok: /tmp/calibchk.l9kl18/edge_ok.prof -> gen=2 yaw_mdeg=10000 toff_us=-100000 (based on gen=1)
+PASS exit=4 want=4 :: ./calibctl commit /tmp/calibchk.l9kl18/future_base.prof
+      commit   refused: EAGAIN, /tmp/calibchk.l9kl18/future_base.prof was based on gen=999999 but latest observed gen=2
+PASS exit=3 want=3 :: ./calibctl diff /tmp/calibchk.l9kl18/extreme.prof
+      current  gen=2 yaw_mdeg=10000 (+10.000 deg) toff_us=-100000 (-100.000 ms)
+      profile  /tmp/calibchk.l9kl18/extreme.prof: yaw_mdeg=-2147483648 toff_us=2147483647 base_gen=(current)
+      change   yaw_mdeg 10000 -> -2147483648 (-2147493.648 deg)  toff_us -100000 -> 2147483647 (+2147583.647 ms)
+      verdict  REFUSE: outside limits yaw_mdeg [-10000, 10000] toff_us [-100000, 100000] (commit would get ERANGE)
+PASS exit=0 want=0 :: snapshot_check
+      commit   ok: /tmp/calibchk.l9kl18/edge_ok.prof -> gen=3 yaw_mdeg=10000 toff_us=-100000 (based on gen=2)
+      commit   ok: /tmp/calibchk.l9kl18/edge_ok.prof -> gen=4 yaw_mdeg=10000 toff_us=-100000 (based on gen=3)
+      commit   ok: /tmp/calibchk.l9kl18/edge_ok.prof -> gen=5 yaw_mdeg=10000 toff_us=-100000 (based on gen=4)
+      [hold: fd opened earlier, first read] gen=2 yaw_mdeg=10000 toff_us=-100000
+      [hold: same fd after others committed] gen=2 yaw_mdeg=10000 toff_us=-100000
+      [hold: fresh open] gen=5 yaw_mdeg=10000 toff_us=-100000
+PASS exit=1 want=1 :: ./calibctl status
+      calibctl: open /dev/calibswitch: No such file or directory (is calibswitchd running?)
+PASS exit=1 want=1 :: ./calibswitchd -u root
+      [calibswitchd] a non-root service account is required: root
+PASS exit=0 want=0 :: sudo -n -u qnxuser ./calibctl get
+      current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+PASS exit=0 want=0 :: deny_write
+      calibctl: open /dev/calibswitch: Permission denied (is calibswitchd running?)

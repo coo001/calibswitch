@@ -1,0 +1,3 @@
+# Typo: degrees were written as milli-degrees x10 (15 deg). Must be refused.
+yaw_mdeg = 15000
+toff_us  = 5600

@@ -1,0 +1,26 @@
+# QNX 8.0 x86-64 guest under QEMU TCG, serial console, 2026-12-03. Typed operator session;
+# text of recordings/live_v5.cast with ANSI control codes removed.
+[root@qnxqemu /data/home/qnxuser/v4]# ./calibswitchd -u qnxuser > /tmp/live_d.log 2>&1 &
+[1] 1470487
+[root@qnxqemu /data/home/qnxuser/v4]# ./ctrlloop profile 6000 10000 > /tmp/live_loop.log 2>&1 &
+[2] 1474588
+[root@qnxqemu /data/home/qnxuser/v4]# sleep 3; ./calibctl get
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+[root@qnxqemu /data/home/qnxuser/v4]# ./calibctl diff d455.prof
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+profile  d455.prof: yaw_mdeg=-421 toff_us=2524 base_gen=1
+change   yaw_mdeg -1143 -> -421 (+0.722 deg)  toff_us -8946 -> 2524 (+11.470 ms)
+verdict  OK against observed gen=1
+[root@qnxqemu /data/home/qnxuser/v4]# ./calibctl commit d455.prof
+commit   ok: d455.prof -> gen=2 yaw_mdeg=-421 toff_us=2524 (based on gen=1)
+[root@qnxqemu /data/home/qnxuser/v4]# grep 'gen=2 ' /tmp/live_loop.log
+[profile] applied tick=947 gen=2 yaw_mdeg=-421 toff_us=2524 heading_correction_deg=-0.4434 applied_ns=778449400352
+[root@qnxqemu /data/home/qnxuser/v4]# ./calibctl status
+current  gen=2 yaw_mdeg=-421 (-0.421 deg) toff_us=2524 (+2.524 ms)
+daemon   uid=1000 (privileges dropped)
+counters opens=1381 commits=1 discarded_stages=0 stale_refused=0 out_of_range_refused=0 notify_rounds=0
+limits   yaw_mdeg [-10000, 10000]  toff_us [-100000, 100000]
+[root@qnxqemu /data/home/qnxuser/v4]# kill %2 %1; wait; uname -sr
+[1]-  software termination signal./calibswitchd -u qnxuser > /tmp/live_d.log 2>&1
+QNX 8.0.0
+[root@qnxqemu /data/home/qnxuser/v4]# 

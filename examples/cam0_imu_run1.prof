@@ -1,0 +1,5 @@
+# Camera-IMU calibration for cam0 after re-mounting the bracket (synthetic example).
+# Both values come out of the same calibration run and only make sense together.
+yaw_mdeg = -1240     # yaw extrinsic, milli-degrees
+toff_us  = 5600      # time offset, microseconds
+note     = synthetic demo values, not from a real vehicle

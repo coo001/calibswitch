@@ -1,0 +1,61 @@
+uname -sr; cksum calibswitchd calibctl ctrlloop calibtest; sh guest_demo.sh qnxuser kalibr.prof; printf "\n[guest run status %d]\n" $?
+QNX 8.0.0
+3190454757 19672 calibswitchd
+1492300302 18744 calibctl
+3353748555 23280 ctrlloop
+2375119662 31760 calibtest
+==== CalibSwitch operator demo on QNX 8.0.0; architecture x86pc ====
+[calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 5099539)
+[calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[calibswitchd] self-check: register another path -> Operation not permitted
+[calibswitchd] self-check: setuid(0) -> Operation not permitted
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+daemon   uid=1000 (privileges dropped)
+counters opens=1 commits=0 discarded_stages=0 stale_refused=0 out_of_range_refused=0 notify_rounds=0
+limits   yaw_mdeg [-10000, 10000]  toff_us [-100000, 100000]
+==== PREVIEW AND APPLY ====
++ ./calibctl diff kalibr.prof
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+profile  kalibr.prof: yaw_mdeg=-1240 toff_us=5600 base_gen=1
+change   yaw_mdeg -1143 -> -1240 (-0.097 deg)  toff_us -8946 -> 5600 (+14.546 ms)
+verdict  OK against observed gen=1
++ ./calibctl commit kalibr.prof
+commit   ok: kalibr.prof -> gen=2 yaw_mdeg=-1240 toff_us=5600 (based on gen=1)
++ set +x
+[profile] applied tick=11 gen=2 yaw_mdeg=-1240 toff_us=5600 heading_correction_deg=-0.7434 applied_ns=126936337786
+[latency] gen=2 publish_to_apply_ms=1.473 nominal_tick_periods=0.147 (guest clock)
+==== RANGE REFUSAL ====
+stage    refused: ERANGE (yaw_mdeg=15000 toff_us=5600 outside limits); observed gen=2
+[profile] applied tick=11 gen=2 yaw_mdeg=-1240 toff_us=5600 heading_correction_deg=-0.7434 applied_ns=126936337786
+[retained] gen=2 yaw_mdeg=-1240 toff_us=5600
+==== PLAIN RENAME WITH SAME 15 DEGREE INPUT ====
+rename exit=0; final file: yaw_mdeg=15000 toff_us=5600
+==== STALE REFUSAL ====
+commit   ok: /tmp/calibdemo.CTjHtb/runA.prof -> gen=3 yaw_mdeg=-1100 toff_us=5200 (based on gen=2)
+[profile] applied tick=156 gen=3 yaw_mdeg=-1100 toff_us=5200 heading_correction_deg=-1.0082 applied_ns=128386500046
+[latency] gen=3 publish_to_apply_ms=8.621 nominal_tick_periods=0.862 (guest clock)
+commit   refused: EAGAIN, /tmp/calibdemo.CTjHtb/runB.prof was based on gen=2 but latest observed gen=3
+[profile] applied tick=156 gen=3 yaw_mdeg=-1100 toff_us=5200 heading_correction_deg=-1.0082 applied_ns=128386500046
+[retained] gen=3 yaw_mdeg=-1100 toff_us=5200
+This plain rename demo has no generation check:
+Both renames succeeded. Final file: yaw_mdeg=-1450 toff_us=6100
+==== WRITER KILLED DURING STAGE ====
+stage    ok: /tmp/calibdemo.CTjHtb/runC.prof staged on gen=3 (pid 5349407); holding 30 s, then exiting WITHOUT commit
+[calibswitchd] close: discarded uncommitted stage (base_gen=3 yaw=-900 toff=4000); current stays gen=3
+[profile] applied tick=156 gen=3 yaw_mdeg=-1100 toff_us=5200 heading_correction_deg=-1.0082 applied_ns=128386500046
+[retained] gen=3 yaw_mdeg=-1100 toff_us=5200
+==== NEXT VALID PROFILE ====
+commit   ok: /tmp/calibdemo.CTjHtb/runD.prof -> gen=4 yaw_mdeg=-1180 toff_us=5450 (based on gen=3)
+[profile] applied tick=436 gen=4 yaw_mdeg=-1180 toff_us=5450 heading_correction_deg=-0.9613 applied_ns=131203725501
+[latency] gen=4 publish_to_apply_ms=5.043 nominal_tick_periods=0.504 (guest clock)
+watch    t=      0.8 ms gen=1 yaw_mdeg=-1143 toff_us=-8946 (initial)
+watch    t=    103.9 ms gen=2 yaw_mdeg=-1240 toff_us=5600
+watch    t=   1546.6 ms gen=3 yaw_mdeg=-1100 toff_us=5200
+watch    t=   4367.7 ms gen=4 yaw_mdeg=-1180 toff_us=5450
+current  gen=4 yaw_mdeg=-1180 (-1.180 deg) toff_us=5450 (+5.450 ms)
+daemon   uid=1000 (privileges dropped)
+counters opens=480 commits=3 discarded_stages=1 stale_refused=1 out_of_range_refused=1 notify_rounds=3
+limits   yaw_mdeg [-10000, 10000]  toff_us [-100000, 100000]
+==== OPERATOR DEMO PASS ====
+
+[guest run status 0]

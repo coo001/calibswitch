@@ -1,0 +1,22 @@
+PASS exit=1 want=1 :: ./calibctl
+      usage: calibctl status | get | diff <profile> | commit <profile> |
+                      stage <profile> [hold_sec] | watch [count]
+PASS exit=1 want=1 :: ./calibctl frobnicate
+      usage: calibctl status | get | diff <profile> | commit <profile> |
+                      stage <profile> [hold_sec] | watch [count]
+PASS exit=5 want=5 :: ./calibctl diff /tmp/calibchk/nonexistent.prof
+      calibctl: /tmp/calibchk/nonexistent.prof: No such file or directory
+PASS exit=5 want=5 :: ./calibctl commit /tmp/calibchk/missing_toff.prof
+      calibctl: /tmp/calibchk/missing_toff.prof: needs both yaw_mdeg and toff_us
+PASS exit=5 want=5 :: ./calibctl commit /tmp/calibchk/not_int.prof
+      calibctl: /tmp/calibchk/not_int.prof:1: bad or unknown entry 'yaw_mdeg = 1x0'
+PASS exit=5 want=5 :: ./calibctl commit /tmp/calibchk/unknown_key.prof
+      calibctl: /tmp/calibchk/unknown_key.prof:1: bad or unknown entry 'yaw = 100'
+PASS exit=3 want=3 :: ./calibctl commit /tmp/calibchk/toff_high.prof
+      stage    refused: ERANGE (yaw_mdeg=0 toff_us=100001 outside limits); current stays gen=1
+PASS exit=0 want=0 :: ./calibctl commit /tmp/calibchk/edge_ok.prof
+      commit   ok: /tmp/calibchk/edge_ok.prof -> gen=2 yaw_mdeg=10000 toff_us=-100000 (based on gen=1)
+PASS exit=4 want=4 :: ./calibctl commit /tmp/calibchk/future_base.prof
+      commit   refused: EAGAIN, /tmp/calibchk/future_base.prof was based on gen=999999 but current is gen=2; nothing changed
+PASS exit=1 want=1 :: ./calibctl status
+      calibctl: open /dev/calibswitch: No such file or directory (is calibswitchd running?)

@@ -1,0 +1,18 @@
+PASS  1 exit=0 zero yaw
+PASS  2 exit=0 positive yaw
+PASS  3 exit=0 negative yaw and negative offset
+PASS  4 exit=0 second camera key
+PASS  5 exit=0 yaw beyond device limits still converts (the device refuses it)
+PASS  6 exit=2 missing timeshift :: kalibr_to_profile.py: error: T_cam_imu and timeshift_cam_imu are required
+PASS  7 exit=2 missing camera block :: kalibr_to_profile.py: error: expected one top-level cam0: block
+PASS  8 exit=2 three-row matrix :: kalibr_to_profile.py: error: T_cam_imu must be 4×4
+PASS  9 exit=2 bad homogeneous row :: kalibr_to_profile.py: error: T_cam_imu must have homogeneous last row [0, 0, 0, 1]
+PASS 10 exit=2 scaled rotation :: kalibr_to_profile.py: error: T_cam_imu must contain a proper rotation
+PASS 11 exit=2 reflection instead of rotation :: kalibr_to_profile.py: error: T_cam_imu must contain a proper rotation
+PASS 12 exit=2 non-numeric timeshift :: kalibr_to_profile.py: error: could not convert string to float: ' soon'
+PASS 13 exit=2 infinite timeshift :: kalibr_to_profile.py: error: timeshift_cam_imu is outside the profile's integer range
+PASS 14 exit=2 timeshift outside the integer range :: kalibr_to_profile.py: error: timeshift_cam_imu is outside the profile's integer range
+PASS 15 exit=2 base generation zero :: kalibr_to_profile.py: error: expected a camN camera and base generation in 1..4294967295
+PASS 16 exit=2 negative base generation :: kalibr_to_profile.py: error: expected a camN camera and base generation in 1..4294967295
+PASS 17 exit=2 malformed camera name :: kalibr_to_profile.py: error: expected a camN camera and base generation in 1..4294967295
+17 / 17 converter checks passed

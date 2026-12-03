@@ -1,0 +1,10 @@
+{"version": 2, "width": 160, "height": 34, "timestamp": 1796265763, "title": "macOS host: fetch a published Kalibr chain and convert it"}
+[1e-06, "o", "$ sh scripts/fetch_public_kalibr.sh\r\n"]
+[0.046585, "o", "examples/third_party/openvins_rs_d455_kalibr_imucam_chain.yaml\r\n"]
+[0.046729, "o", "exit=0\r\n"]
+[0.046774, "o", "$ python3 scripts/kalibr_to_profile.py examples/third_party/openvins_rs_d455_kalibr_imucam_chain.yaml --base-gen 1\r\n"]
+[0.125899, "o", "note: planar profile keeps yaw and time offset only; dropped roll=+0.043 deg pitch=-0.223 deg translation=36.4 mm\r\n"]
+[0.125913, "o", "yaw_mdeg = -421\r\n"]
+[0.125914, "o", "toff_us = 2524\r\n"]
+[0.125915, "o", "base_gen = 1\r\n"]
+[0.12856, "o", "exit=0\r\n"]

@@ -1,0 +1,45 @@
+==== CalibSwitch G4 alternatives on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 ticks=3000 period_us=2000 ====
+[calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 1294363)
+[calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[calibswitchd] self-check: register another path -> Operation not permitted
+[calibswitchd] self-check: setuid(0) -> Operation not permitted
+[init] shmmutex gen=1
+---- shmmutex N: 200 updates, no kill
+[ctrlloop] mode=shmmutex ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] shmmutex: 200 updates attempted, refused=0, last gen 201
+[ctrlloop] RESULT mode=shmmutex ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=199 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=372 max=23267 late(>1.5x)=83 (QEMU TCG emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[init] shmmutex gen=1
+---- shmmutex K: SIGKILL mid-update 50, restart writer after 1 s for 50 updates
+[ctrlloop] mode=shmmutex ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] shmmutex: update 50, will SIGKILL itself after the first value, before the second
+guest_g4_alt.sh: line 22: 1339422 kill                       ./calibtest writer $M 200 20000 50
+[script] restarting writer
+[writer] shmmutex: 50 updates attempted, refused=50, last gen 0, last lock error: Invalid argument
+[ctrlloop] RESULT mode=shmmutex ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=2494 gen_changes_seen=49 gen_went_backwards=0 last_gen=50
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=244 max=16664 late(>1.5x)=22 (QEMU TCG emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=2494 last_lock_error=Invalid argument
+[init] shmrobust gen=1
+---- shmrobust N: 200 updates, no kill
+[ctrlloop] mode=shmrobust ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] shmrobust: 200 updates attempted, refused=0, last gen 201
+[ctrlloop] RESULT mode=shmrobust ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=332 max=24331 late(>1.5x)=18 (QEMU TCG emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[init] shmrobust gen=1
+---- shmrobust K: SIGKILL mid-update 50, restart writer after 1 s for 50 updates
+[ctrlloop] mode=shmrobust ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] shmrobust: update 50, will SIGKILL itself after the first value, before the second
+guest_g4_alt.sh: line 22: 1404958 kill                       ./calibtest writer $M 200 20000 50
+[ctrlloop] tick 519: MIXED pair yaw from gen 51 (-348 mdeg) + toff from gen 50 (-11230 us) -> heading off by 1.604 deg (140 mm at 5 m)
+[script] restarting writer
+[writer] shmrobust: 50 updates attempted, refused=0, last gen 101
+[ctrlloop] RESULT mode=shmrobust ticks=3000 mixed_ticks=564 (18.80%) mixed_runs=1 first_mixed_tick=519 last_mixed_tick=1082 read_fail=1 gen_changes_seen=100 gen_went_backwards=0 last_gen=101
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=1.216 p50=1.548 p99=1.604 max=1.604; lateral_miss_at_5m_max_mm=140 (synthetic input)
+[ctrlloop] RESULT timer period_us min=45 max=5277 late(>1.5x)=13 (QEMU TCG emulated time, not a real-time bound)
+[ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=1 seqlock_retries=0 lock_errors=1 last_lock_error=Invalid argument
+==== end G4 alternatives ====

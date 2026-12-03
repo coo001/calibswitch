@@ -1,0 +1,14 @@
+# Synthetic Kalibr-format result for the demo's planar frames.
+cam0:
+  camera_model: pinhole
+  intrinsics: [460.0, 460.0, 320.0, 240.0]
+  distortion_model: radtan
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  T_cam_imu:
+  - [0.9997658186, 0.0216403986, 0.0, 0.07]
+  - [-0.0216403986, 0.9997658186, 0.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+  - [0.0, 0.0, 0.0, 1.0]
+  timeshift_cam_imu: 5.6e-3
+  rostopic: /cam0/image_raw
+  resolution: [640, 480]

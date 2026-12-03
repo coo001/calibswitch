@@ -1,0 +1,53 @@
+[root@qnxqemu /data/home/qnxuser]# echo ==== CalibSwitch minimal proof on QNX 8.0 x86-64 QEMU ====; uname -a
+==== CalibSwitch minimal proof on QNX 8.0 x86-64 QEMU ====
+QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+[root@qnxqemu /data/home/qnxuser]# ./calibswitchd &
+[1] 729112
+[root@qnxqemu /data/home/qnxuser]# [calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=7 toff_us=10 (pid 729112)
+ls -l /dev/calibswitch; pidin -p calibswitchd | head -4
+nrw-rw-rw-  1 root root 96 2026-12-01 00:25 /dev/calibswitch
+     pid tid name                         prio STATE          Blocked                     
+  729112   1 ./calibswitchd                10r RECEIVE        1                           
+[root@qnxqemu /data/home/qnxuser]# echo ---- 1. unmodified POSIX client; cat /dev/calibswitch
+---- 1. unmodified POSIX client
+gen=1 yaw_mdeg=7 toff_us=10
+[root@qnxqemu /data/home/qnxuser]# echo ---- 2. reader keeps its generation, writer killed before commit, then real commit
+---- 2. reader keeps its generation, writer killed before commit, then real commit
+[root@qnxqemu /data/home/qnxuser]# ./calibctl hold 14 &
+[2] 765979
+[root@qnxqemu /data/home/qnxuser]# [hold: fd opened earlier, first read] gen=1 yaw_mdeg=7 toff_us=10
+./calibctl stage-die 900 999
+[stage-die] staged yaw=900 toff=999 on gen=1 (ok); writer now dies by SIGKILL before commit
+[calibswitchd] close: discarded uncommitted stage (base_gen=1 yaw=900 toff=999); current stays gen=1
+kill                       ./calibctl stage-die 900 999
+[root@qnxqemu /data/home/qnxuser]# cat /dev/calibswitch
+gen=1 yaw_mdeg=7 toff_us=10
+[root@qnxqemu /data/home/qnxuser]# ./calibctl commit 14 17
+[calibswitchd] commit: now gen=2 yaw_mdeg=14 toff_us=17
+[commit] ok, new gen=2
+[root@qnxqemu /data/home/qnxuser]# cat /dev/calibswitch
+gen=2 yaw_mdeg=14 toff_us=17
+[root@qnxqemu /data/home/qnxuser]# [hold: same fd after others committed] gen=1 yaw_mdeg=7 toff_us=10
+[hold: fresh open] gen=2 yaw_mdeg=14 toff_us=17
+echo ---- 3. two writers based on the same generation
+---- 3. two writers based on the same generation
+[2]+  Done                       ./calibctl hold 14
+[root@qnxqemu /data/home/qnxuser]# ./calibctl stale
+[calibswitchd] commit: now gen=3 yaw_mdeg=100 toff_us=103
+[stale] writer A (based on gen=2): committed, gen=3
+[calibswitchd] commit refused: staged on gen=2 but current is gen=3
+[stale] writer B (based on gen=2): Resource temporarily unavailable
+[root@qnxqemu /data/home/qnxuser]# cat /dev/calibswitch
+gen=3 yaw_mdeg=100 toff_us=103
+[root@qnxqemu /data/home/qnxuser]# echo ---- 4. storm: baseline vs calibswitch; slay calibswitchd; ./calibswitchd -q &
+---- 4. storm: baseline vs calibswitch
+[1]+  software termination signal./calibswitchd
+[1] 835608
+[root@qnxqemu /data/home/qnxuser]# [calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=7 toff_us=10 (pid 835608)
+./calibctl storm 300; echo storm_exit=$?
+[storm] baseline(two files, sequential update): updates=300 reads=257 MIXED_PAIRS=29
+[storm] calibswitch(per-open snapshot, split read): commits=300 writer_exit=0 reads=308 MIXED_PAIRS=0 gen_went_backwards=0 last_gen=301
+storm_exit=0
+[root@qnxqemu /data/home/qnxuser]# cat /dev/calibswitch; echo ==== end ====
+gen=301 yaw_mdeg=2107 toff_us=2110
+==== end ====

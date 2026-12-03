@@ -1,0 +1,26 @@
+==== killbench on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 trials=20 reads_per_trial=100 seed=1 ====
+[killbench] baseline trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] baseline trial 2/20 kill_before_read=57 mixed_so_far=4 stale_so_far=0 recovered_so_far=2
+[killbench] baseline trial 3/20 kill_before_read=47 mixed_so_far=4 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=baseline seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=211 (after_kill=186) trials_with_mixed=14 stale_reads=0 read_fail=0 kills_mid_update=12 kills_in_write_or_lock=12 writer_not_started=0 recovered_after_restart=20 NOT_recovered=0 wedged(restart_writer_blocked)=0 writer_updates=628 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=1.3 (guest clock, QEMU TCG)
+[killbench] tmprename trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] tmprename trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] tmprename trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=tmprename seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=0 kills_mid_update=18 kills_in_write_or_lock=18 writer_not_started=0 recovered_after_restart=20 NOT_recovered=0 wedged(restart_writer_blocked)=0 writer_updates=108 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=1.7 (guest clock, QEMU TCG)
+[killbench] shmmutex trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=0
+[killbench] shmmutex trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] shmmutex trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] RESULT mode=shmmutex seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=1105 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=895 kills_mid_update=5 kills_in_write_or_lock=9 writer_not_started=0 recovered_after_restart=4 NOT_recovered=16 wedged(restart_writer_blocked)=0 writer_updates=958 owner_dead=0 seqlock_giveup=0 lock_errors=895 last_lock_error=Invalid argument elapsed_s=0.4 (guest clock, QEMU TCG)
+[killbench] shmrobust trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] shmrobust trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] shmrobust trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=shmrobust seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=78 (after_kill=78) trials_with_mixed=2 stale_reads=0 read_fail=0 kills_mid_update=2 kills_in_write_or_lock=6 writer_not_started=0 recovered_after_restart=20 NOT_recovered=0 wedged(restart_writer_blocked)=0 writer_updates=959 owner_dead=16 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=0.3 (guest clock, QEMU TCG)
+[killbench] seqlock trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=55 recovered_so_far=0
+[killbench] seqlock trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=98 recovered_so_far=0
+[killbench] seqlock trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=151 recovered_so_far=0
+[killbench] RESULT mode=seqlock seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=901 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=1099 read_fail=0 kills_mid_update=20 kills_in_write_or_lock=20 writer_not_started=0 recovered_after_restart=0 NOT_recovered=20 wedged(restart_writer_blocked)=0 writer_updates=14842 owner_dead=0 seqlock_giveup=1119 lock_errors=0 last_lock_error=none elapsed_s=1.7 (guest clock, QEMU TCG)
+[killbench] calibswitch trial 1/20 kill_before_read=45 mixed_so_far=0 stale_so_far=0 recovered_so_far=1
+[killbench] calibswitch trial 2/20 kill_before_read=57 mixed_so_far=0 stale_so_far=0 recovered_so_far=2
+[killbench] calibswitch trial 3/20 kill_before_read=47 mixed_so_far=0 stale_so_far=0 recovered_so_far=3
+[killbench] RESULT mode=calibswitch seed=1 trials(kills)=20 reads_attempted=2000 fresh_reads=2000 MIXED_READS=0 (after_kill=0) trials_with_mixed=0 stale_reads=0 read_fail=0 kills_mid_update=13 kills_in_write_or_lock=13 writer_not_started=0 recovered_after_restart=20 NOT_recovered=0 wedged(restart_writer_blocked)=0 writer_updates=646 owner_dead=0 seqlock_giveup=0 lock_errors=0 last_lock_error=none elapsed_s=1.6 (guest clock, QEMU TCG)
+==== end killbench ====

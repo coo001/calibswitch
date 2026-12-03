@@ -1,0 +1,78 @@
+uname -sr; cksum calibswitchd calibctl ctrlloop calibtest; sh guest_compare.sh qnxuser d455.prof -421 2524; printf "\n[gue st run status %d]\n" $?
+[?2004lQNX 8.0.0
+3190454757 19672 calibswitchd
+1492300302 18744 calibctl
+3353748555 23280 ctrlloop
+2375119662 31760 calibtest
+==== CalibSwitch comparison on QNX 8.0.0; architecture x86pc ====
+==== PUBLIC KALIBR RESULT: REVIEW AND APPLY ====
+yaw_mdeg = -421
+toff_us = 2524
+base_gen = 1
++ ./calibctl diff d455.prof
+current  gen=1 yaw_mdeg=-1143 (-1.143 deg) toff_us=-8946 (-8.946 ms)
+profile  d455.prof: yaw_mdeg=-421 toff_us=2524 base_gen=1
+change   yaw_mdeg -1143 -> -421 (+0.722 deg)  toff_us -8946 -> 2524 (+11.470 ms)
+verdict  OK against observed gen=1
++ ./calibctl commit d455.prof
+commit   ok: d455.prof -> gen=2 yaw_mdeg=-421 toff_us=2524 (based on gen=1)
++ set +x
+[profile] applied tick=124 gen=2 yaw_mdeg=-421 toff_us=2524 heading_correction_deg=-0.5944 applied_ns=64128862174
+==== INPUT 1: 15 DEGREE YAW ====
+L| $ printf 'yaw_mdeg=15000 toff_us=2524\n' > calib.tmp && mv calib.tmp calib.txt
+L| exit=0
+L| $ cat calib.txt
+L| yaw_mdeg=15000 toff_us=2524
+L| exit=0
+R| $ ./calibctl commit cmp/range.prof
+R| stage    refused: ERANGE (yaw_mdeg=15000 toff_us=2524 outside limits); observed gen=2
+R| exit=3
+R| $ ./calibctl get
+R| current  gen=2 yaw_mdeg=-421 (-0.421 deg) toff_us=2524 (+2.524 ms)
+R| exit=0
+==== INPUT 2: RUN A, THEN RUN B PREPARED BEFORE A ====
+L| $ printf 'yaw_mdeg=-380 toff_us=2400\n' > calib.tmp && mv calib.tmp calib.txt
+L| exit=0
+L| $ printf 'yaw_mdeg=-510 toff_us=2700\n' > calib.tmp && mv calib.tmp calib.txt
+L| exit=0
+L| $ cat calib.txt
+L| yaw_mdeg=-510 toff_us=2700
+L| exit=0
+R| $ ./calibctl commit cmp/runA.prof
+R| commit   ok: cmp/runA.prof -> gen=3 yaw_mdeg=-380 toff_us=2400 (based on gen=2)
+R| exit=0
+R| $ ./calibctl commit cmp/runB.prof
+R| commit   refused: EAGAIN, cmp/runB.prof was based on gen=2 but latest observed gen=3
+R| exit=4
+R| $ ./calibctl get
+R| current  gen=3 yaw_mdeg=-380 (-0.380 deg) toff_us=2400 (+2.400 ms)
+R| exit=0
+==== INPUT 3: WRITER KILLED BEFORE IT PUBLISHES ====
+R| stage    ok: cmp/runC.prof staged on gen=3 (pid 1126431); holding 30 s, then exiting WITHOUT commit
+guest_compare.sh: line 84: 1126431 kill                       ./calibctl stage "$W/runC.prof" 30 > "$T/stage" 2>&1
+L| writer killed (SIGKILL)
+R| writer killed (SIGKILL)
+L| $ ls
+L| calib.tmp.C
+L| calib.txt
+L| range.prof
+L| runA.prof
+L| runB.prof
+L| runC.prof
+L| exit=0
+L| $ cat calib.txt
+L| yaw_mdeg=-510 toff_us=2700
+L| exit=0
+R| [calibswitchd] close: discarded uncommitted stage (base_gen=3 yaw=-300 toff=2000); current stays gen=3
+R| $ ./calibctl get
+R| current  gen=3 yaw_mdeg=-380 (-0.380 deg) toff_us=2400 (+2.400 ms)
+R| exit=0
+[profile] applied tick=235 gen=3 yaw_mdeg=-380 toff_us=2400 heading_correction_deg=-0.2773 applied_ns=65238760174
+current  gen=3 yaw_mdeg=-380 (-0.380 deg) toff_us=2400 (+2.400 ms)
+daemon   uid=1000 (privileges dropped)
+counters opens=342 commits=2 discarded_stages=1 stale_refused=1 out_of_range_refused=1 notify_rounds=0
+limits   yaw_mdeg [-10000, 10000]  toff_us [-100000, 100000]
+==== COMPARISON DONE ====
+
+[guest run status 0]
+[?2004h[root@qnxqemu /data/home/qnxuser/v4]# 

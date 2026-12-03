@@ -1,0 +1,68 @@
+[+  0.006] sh guest_g4_alt.sh 3000 2000 baseline tmprename calibswitch
+[+  3.246] ==== CalibSwitch G4 alternatives on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 ticks=3000 period_us=2000 ====
+[+  4.507] [calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 1519643)
+[+  4.511] [calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[+  4.512] [calibswitchd] self-check: register another path -> Operation not permitted
+[+  4.513] [calibswitchd] self-check: setuid(0) -> Operation not permitted
+[+  6.580] [init] baseline gen=1
+[+  6.582] ---- baseline N: 200 updates, no kill
+[+  6.620] [ctrlloop] mode=baseline ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[+  8.019] [ctrlloop] tick 696: MIXED pair yaw from gen 67 (-1364 mdeg) + toff from gen 66 (5941 us) -> heading off by 0.457 deg (40 mm at 5 m)
+[+  8.237] [ctrlloop] tick 807: MIXED pair yaw from gen 77 (-671 mdeg) + toff from gen 76 (-14093 us) -> heading off by 0.466 deg (41 mm at 5 m)
+[+  8.590] [ctrlloop] tick 984: MIXED pair yaw from gen 93 (-1955 mdeg) + toff from gen 92 (3086 us) -> heading off by 0.166 deg (14 mm at 5 m)
+[+ 10.994] [writer] baseline: 200 updates attempted, refused=0, last gen 201
+[+ 12.627] [ctrlloop] RESULT mode=baseline ticks=3000 mixed_ticks=6 (0.20%) mixed_runs=3 first_mixed_tick=696 last_mixed_tick=987 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[+ 12.629] [ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.265 p50=0.166 p99=0.457 max=0.466; lateral_miss_at_5m_max_mm=41 (synthetic input)
+[+ 12.631] [ctrlloop] RESULT timer period_us min=286 p50=1996 p99=2454 p99.9=3569 max=7850 late(>1.5x)=7 (QEMU emulated time, not a real-time bound)
+[+ 12.634] [ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[+ 12.661] [init] baseline gen=1
+[+ 12.662] ---- baseline K: SIGKILL mid-update 50, restart writer after 1 s for 50 updates
+[+ 12.698] [ctrlloop] mode=baseline ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[+ 13.480] [ctrlloop] tick 387: MIXED pair yaw from gen 38 (-878 mdeg) + toff from gen 37 (8849 us) -> heading off by 0.757 deg (66 mm at 5 m)
+[+ 13.760] [writer] baseline: update 50, will SIGKILL itself after the first value, before the second
+[+ 13.765] [ctrlloop] tick 532: MIXED pair yaw from gen 51 (-348 mdeg) + toff from gen 50 (-11230 us) -> heading off by 1.604 deg (140 mm at 5 m)
+[+ 13.772] guest_g4_alt.sh: line 22: 1564702 kill                       ./calibtest writer $M 200 20000 50
+[+ 14.832] [script] restarting writer
+[+ 15.971] [writer] baseline: 50 updates attempted, refused=0, last gen 101
+[+ 18.700] [ctrlloop] RESULT mode=baseline ticks=3000 mixed_ticks=556 (18.53%) mixed_runs=2 first_mixed_tick=387 last_mixed_tick=1086 read_fail=0 gen_changes_seen=100 gen_went_backwards=0 last_gen=101
+[+ 18.710] [ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=1.209 p50=1.532 p99=1.604 max=1.604; lateral_miss_at_5m_max_mm=140 (synthetic input)
+[+ 18.712] [ctrlloop] RESULT timer period_us min=496 p50=1995 p99=2368 p99.9=2493 max=6905 late(>1.5x)=1 (QEMU emulated time, not a real-time bound)
+[+ 18.717] [ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[+ 18.765] [init] tmprename gen=1
+[+ 18.767] ---- tmprename N: 200 updates, no kill
+[+ 18.804] [ctrlloop] mode=tmprename ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[+ 23.349] [writer] tmprename: 200 updates attempted, refused=0, last gen 201
+[+ 24.802] [ctrlloop] RESULT mode=tmprename ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[+ 24.804] [ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[+ 24.807] [ctrlloop] RESULT timer period_us min=889 p50=1992 p99=2395 p99.9=2541 max=3350 late(>1.5x)=1 (QEMU emulated time, not a real-time bound)
+[+ 24.808] [ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[+ 24.906] [init] tmprename gen=1
+[+ 24.908] ---- tmprename K: SIGKILL mid-update 50, restart writer after 1 s for 50 updates
+[+ 24.946] [ctrlloop] mode=tmprename ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[+ 26.060] [writer] tmprename: update 50, will SIGKILL itself after the first value, before the second
+[+ 26.063] guest_g4_alt.sh: line 22: 1634334 kill                       ./calibtest writer $M 200 20000 50
+[+ 27.108] [script] restarting writer
+[+ 28.293] [writer] tmprename: 50 updates attempted, refused=0, last gen 100
+[+ 30.986] [ctrlloop] RESULT mode=tmprename ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=99 gen_went_backwards=0 last_gen=100
+[+ 30.991] [ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[+ 30.997] [ctrlloop] RESULT timer period_us min=789 p50=1994 p99=2473 p99.9=5260 max=12014 late(>1.5x)=12 (QEMU emulated time, not a real-time bound)
+[+ 31.000] [ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[+ 31.006] ---- calibswitch N: 200 updates, no kill
+[+ 31.060] [ctrlloop] mode=calibswitch ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[+ 35.482] [writer] calibswitch: 200 updates attempted, refused=0, last gen 201
+[+ 37.063] [ctrlloop] RESULT mode=calibswitch ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[+ 37.069] [ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[+ 37.075] [ctrlloop] RESULT timer period_us min=1255 p50=1995 p99=2374 p99.9=2615 max=4750 late(>1.5x)=1 (QEMU emulated time, not a real-time bound)
+[+ 37.079] [ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[+ 37.083] ---- calibswitch K: SIGKILL mid-update 50, restart writer after 1 s for 50 updates
+[+ 37.140] [ctrlloop] mode=calibswitch ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[+ 38.220] [writer] calibswitch: update 50, will SIGKILL itself after stage, before commit
+[+ 38.226] [calibswitchd] close: discarded uncommitted stage (base_gen=250 yaw=383 toff=2354); current stays gen=250
+[+ 38.231] guest_g4_alt.sh: line 22: 1683486 kill                       ./calibtest writer $M 200 20000 50
+[+ 39.295] [script] restarting writer
+[+ 40.444] [writer] calibswitch: 50 updates attempted, refused=0, last gen 300
+[+ 43.151] [ctrlloop] RESULT mode=calibswitch ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=99 gen_went_backwards=0 last_gen=300
+[+ 43.156] [ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[+ 43.161] [ctrlloop] RESULT timer period_us min=1169 p50=1991 p99=2384 p99.9=2779 max=8260 late(>1.5x)=2 (QEMU emulated time, not a real-time bound)
+[+ 43.166] [ctrlloop] RESULT stale_ticks=0 (no fresh pair: lock_timeout=0 seqlock_giveup=0) owner_dead=0 seqlock_retries=0 lock_errors=0 last_lock_error=none
+[+ 43.170] ==== end G4 alternatives ====

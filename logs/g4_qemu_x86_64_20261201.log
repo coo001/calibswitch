@@ -1,0 +1,68 @@
+sh ./guest_g4.sh 3000 2000 qnxuser 2>&1; echo G4_DONE
+==== CalibSwitch G4 on QNX qnxqemu 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64 ====
+---- A. start daemon as root, register path, then drop to qnxuser
+[calibswitchd] attached /dev/calibswitch, gen=1 yaw_mdeg=-1143 toff_us=-8946 (pid 1425436)
+[calibswitchd] privileges dropped: uid=1000 euid=1000 gid=1000, all abilities denied+locked
+[calibswitchd] self-check: register another path -> Operation not permitted
+[calibswitchd] self-check: setuid(0) -> Operation not permitted
+nrw-rw-rw-  1 root root 96 2026-12-01 08:35 /dev/calibswitch
+     pid name               uid=       uid
+ 1425436 calibswitchd       uid=      1000
+gen=1 yaw_mdeg=-1143 toff_us=-8946
+---- B. out-of-range values are refused, current generation unchanged
+[calibswitchd] stage refused (ERANGE): yaw_mdeg=15000 toff_us=0 outside [-10000,10000] / [-100000,100000]; current stays gen=1
+[commit] failed: Result too large
+exit=1
+[calibswitchd] stage refused (ERANGE): yaw_mdeg=0 toff_us=250000 outside [-10000,10000] / [-100000,100000]; current stays gen=1
+[commit] failed: Result too large
+exit=1
+gen=1 yaw_mdeg=-1143 toff_us=-8946
+---- C1. control loop, baseline two files, writer runs 200 updates
+[init-baseline] gen=1 yaw_mdeg=-1143 toff_us=-8946 in /dev/shmem/calib_base_yaw + /dev/shmem/calib_base_toff
+[ctrlloop] mode=baseline ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[ctrlloop] tick 640: MIXED pair yaw from gen 62 (1401 mdeg) + toff from gen 61 (5623 us) -> heading off by 0.757 deg (66 mm at 5 m)
+[ctrlloop] tick 835: MIXED pair yaw from gen 80 (618 mdeg) + toff from gen 79 (4684 us) -> heading off by 0.137 deg (12 mm at 5 m)
+[ctrlloop] tick 1604: MIXED pair yaw from gen 151 (-1977 mdeg) + toff from gen 150 (7948 us) -> heading off by 0.012 deg (1 mm at 5 m)
+[writer] baseline: 200 updates done, last gen 201
+[ctrlloop] RESULT mode=baseline ticks=3000 mixed_ticks=5 (0.17%) mixed_runs=5 first_mixed_tick=640 last_mixed_tick=1928 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.301 p50=0.137 p99=0.552 max=0.757; lateral_miss_at_5m_max_mm=66 (synthetic input)
+[ctrlloop] RESULT timer period_us min=302 max=9464 late(>1.5x)=35 (QEMU TCG emulated time, not a real-time bound)
+---- C2. control loop, baseline two files, writer SIGKILLed mid-update at update 50
+[init-baseline] gen=1 yaw_mdeg=-1143 toff_us=-8946 in /dev/shmem/calib_base_yaw + /dev/shmem/calib_base_toff
+[ctrlloop] mode=baseline ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[ctrlloop] tick 390: MIXED pair yaw from gen 39 (-776 mdeg) + toff from gen 38 (-1744 us) -> heading off by 0.102 deg (9 mm at 5 m)
+[ctrlloop] tick 515: MIXED pair yaw from gen 51 (-348 mdeg) + toff from gen 50 (-11230 us) -> heading off by 1.604 deg (140 mm at 5 m)
+[writer] baseline: wrote yaw of gen 51, now SIGKILL before writing its time offset
+[ctrlloop] RESULT mode=baseline ticks=3000 mixed_ticks=2486 (82.87%) mixed_runs=2 first_mixed_tick=390 last_mixed_tick=2999 read_fail=0 gen_changes_seen=50 gen_went_backwards=0 last_gen=51
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=1.163 p50=1.404 p99=1.604 max=1.604; lateral_miss_at_5m_max_mm=140 (synthetic input)
+[ctrlloop] RESULT timer period_us min=596 max=191136 late(>1.5x)=43 (QEMU TCG emulated time, not a real-time bound)
+./guest_g4.sh: line 29: 1519645 kill                       ./calibtest writer baseline 200 20000 50
+---- D1. control loop, CalibSwitch per-open snapshot, writer runs 200 commits
+[ctrlloop] mode=calibswitch ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] calibswitch: 200 commits attempted, refused=0, last gen 201
+[ctrlloop] RESULT mode=calibswitch ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=201
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=755 max=4886 late(>1.5x)=20 (QEMU TCG emulated time, not a real-time bound)
+---- D2. control loop, CalibSwitch, writer SIGKILLed after stage at commit 50
+[ctrlloop] mode=calibswitch ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] calibswitch: staged gen 251 (ok), now SIGKILL before commit
+[calibswitchd] close: discarded uncommitted stage (base_gen=250 yaw=383 toff=2354); current stays gen=250
+[ctrlloop] RESULT mode=calibswitch ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=49 gen_went_backwards=0 last_gen=250
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=592 max=4189 late(>1.5x)=22 (QEMU TCG emulated time, not a real-time bound)
+./guest_g4.sh: line 39: 1552413 kill                       ./calibtest writer calibswitch 200 20000 50
+gen=250 yaw_mdeg=2077 toff_us=-8620
+---- E. control loop, CalibSwitch + ionotify (fd kept open, re-open only on pulse)
+[ctrlloop] mode=notify ticks=3000 period_us=2000 prio=30 sched_fifo=ok
+[writer] calibswitch: 200 commits attempted, refused=0, last gen 450
+[ctrlloop] RESULT mode=notify ticks=3000 mixed_ticks=0 (0.00%) mixed_runs=0 first_mixed_tick=-1 last_mixed_tick=-1 read_fail=0 gen_changes_seen=200 gen_went_backwards=0 last_gen=450
+[ctrlloop] RESULT heading_error_on_mixed_ticks_deg mean=0.000 p50=0.000 p99=0.000 max=0.000; lateral_miss_at_5m_max_mm=0 (synthetic input)
+[ctrlloop] RESULT timer period_us min=1139 max=3296 late(>1.5x)=7 (QEMU TCG emulated time, not a real-time bound)
+[ctrlloop] RESULT notify_pulses=199 already_newer_at_arm=0
+gen=450 yaw_mdeg=1215 toff_us=12868
+---- F. daemon still serving after privilege drop
+     pid name               uid=       uid
+ 1425436 calibswitchd       uid=      1000
+==== end G4 ====
+G4_DONE
+[root@qnxqemu /data/home/qnxuser]# 
